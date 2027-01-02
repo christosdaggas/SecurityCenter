@@ -1,0 +1,77 @@
+# Maintainer: Christos Daggas <info@chrisdaggas.com>
+pkgname=security-center
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="A modern desktop security center for Linux (Tauri)"
+arch=('x86_64')
+url="https://github.com/christosdaggas/SecurityCenter"
+license=('LicenseRef-MIT-Commons-Clause-1.0')
+depends=(
+    'webkit2gtk-4.1'
+    'gtk3'
+    'libsoup3'
+    'firewalld'
+    'polkit'
+)
+makedepends=(
+    'cargo'
+    'rust'
+    'nodejs'
+    'npm'
+    'git'
+)
+optdepends=(
+    'systemd: For service management'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "SecurityCenter-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked
+}
+
+build() {
+    cd "SecurityCenter-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+
+    # Build the front end first: tauri-build embeds tauri/dist at compile time.
+    (cd tauri && npm ci && npm run build)
+
+    cargo build --frozen --release --workspace
+}
+
+check() {
+    cd "SecurityCenter-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo test --frozen --workspace
+}
+
+package() {
+    cd "SecurityCenter-$pkgver"
+
+    # Install binary (cargo output name; bundles rename it via tauri.conf mainBinaryName)
+    install -Dm755 "target/release/security-center-tauri" "$pkgdir/usr/bin/security-center"
+
+    # Install desktop file
+    install -Dm644 "data/com.chrisdaggas.security-center.desktop" \
+        "$pkgdir/usr/share/applications/com.chrisdaggas.security-center.desktop"
+
+    # Install metainfo
+    install -Dm644 "data/com.chrisdaggas.security-center.metainfo.xml" \
+        "$pkgdir/usr/share/metainfo/com.chrisdaggas.security-center.metainfo.xml"
+
+    # Install icons (scalable + symbolic)
+    install -Dm644 "data/icons/hicolor/scalable/apps/com.chrisdaggas.security-center.svg" \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/com.chrisdaggas.security-center.svg"
+    install -Dm644 "data/icons/hicolor/symbolic/apps/com.chrisdaggas.security-center-symbolic.svg" \
+        "$pkgdir/usr/share/icons/hicolor/symbolic/apps/com.chrisdaggas.security-center-symbolic.svg"
+
+    # Install license
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -m644 tauri/src/assets/fonts/*-LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/"
+
+    # Install documentation
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

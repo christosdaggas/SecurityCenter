@@ -1,0 +1,23 @@
+# Security Center workspace
+#
+# The desktop application lives in `tauri/src-tauri`. The system-facing backend
+# (firewalld, systemd, GeoIP, storage, validation, settings) stays in `src/` and
+# is included by the Tauri crate with `#[path]` attributes, so there is a single
+# implementation shared by every command.
+#
+# Build the app with `npm run tauri dev` / `npm run tauri build` inside `tauri/`.
+
+[workspace]
+members = ["tauri/src-tauri"]
+resolver = "2"
+
+# Release profiles must be declared at the workspace root: Cargo ignores profile
+# sections in non-root members.
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+debug = true

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-2 0 36 36">
+  <linearGradient id="shield" x1="10%" y1="0%" x2="85%" y2="100%">
+    <stop stop-color="#78f5e0"/>
+    <stop offset=".5" stop-color="#50baff"/>
+    <stop offset="1" stop-color="#786afe"/>
+  </linearGradient>
+  <path fill="url(#shield)" d="M16 1L30 6V16Q30 27 16 35Q2 27 2 16V6Z"/>
+  <path fill="#132448" d="M16 6L25 9V16Q25 23 16 29Q7 23 7 16V9Z"/>
+  <path fill="none" stroke="#8eebfe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M11 16L15 20L22 12"/>
+</svg>

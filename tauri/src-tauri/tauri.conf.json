@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Security Center",
+  "mainBinaryName": "security-center",
+  "version": "2.0.0",
+  "identifier": "com.chrisdaggas.security-center",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "appDirectoriesOverride": {
+      "data": "$DATA/daggas/security-center",
+      "localData": "$LOCALDATA/daggas/security-center/webview",
+      "config": "$CONFIG/daggas/security-center",
+      "cache": "$CACHE/daggas/security-center"
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "Security Center",
+        "width": 1386,
+        "height": 880,
+        "minWidth": 1060,
+        "minHeight": 700,
+        "center": true,
+        "resizable": true,
+        "maximizable": true,
+        "minimizable": true,
+        "closable": true,
+        "decorations": false,
+        "visible": true,
+        "backgroundColor": "#f4f7fb"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "license": "LicenseRef-MIT-Commons-Clause-1.0",
+    "targets": "all",
+    "category": "Utility",
+    "shortDescription": "Manage firewall zones, ports, services and network exposure",
+    "longDescription": "Security Center is a modern desktop security console for Linux. It manages firewalld zones, services, ports and rich rules, monitors active connections and network exposure, and controls security-related systemd services.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "rpm": {
+        "release": "1",
+        "depends": ["firewalld", "polkit", "sqlite-libs", "libnotify", "iproute", "coreutils"],
+        "provides": [
+          "application(com.chrisdaggas.security-center.desktop)",
+          "metainfo(com.chrisdaggas.security-center.metainfo.xml)"
+        ],
+        "desktopTemplate": "rpm-compat.desktop",
+        "files": {
+          "/usr/share/licenses/security-center/LICENSE": "../../LICENSE",
+          "/usr/share/licenses/security-center/Inter-LICENSE.txt": "../src/assets/fonts/Inter-LICENSE.txt",
+          "/usr/share/licenses/security-center/JetBrainsMono-LICENSE.txt": "../src/assets/fonts/JetBrainsMono-LICENSE.txt",
+          "/usr/share/icons/hicolor/scalable/apps/com.chrisdaggas.security-center.svg": "../../data/icons/hicolor/scalable/apps/com.chrisdaggas.security-center.svg",
+          "/usr/share/applications/com.chrisdaggas.security-center.desktop": "../../data/com.chrisdaggas.security-center.desktop",
+          "/usr/share/metainfo/com.chrisdaggas.security-center.metainfo.xml": "../../data/com.chrisdaggas.security-center.metainfo.xml"
+        }
+      },
+      "deb": {
+        "files": {
+          "/usr/share/doc/security-center/copyright": "../../LICENSE",
+          "/usr/share/doc/security-center/Inter-LICENSE.txt": "../src/assets/fonts/Inter-LICENSE.txt",
+          "/usr/share/doc/security-center/JetBrainsMono-LICENSE.txt": "../src/assets/fonts/JetBrainsMono-LICENSE.txt"
+        },
+        "depends": ["firewalld", "polkitd | policykit-1", "libsqlite3-0", "libnotify-bin", "iproute2"]
+      }
+    }
+  }
+}

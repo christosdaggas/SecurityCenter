@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 172" fill="none">
+  <linearGradient id="shield" x2="73%" y2="100%">
+    <stop stop-color="#4ed0ff"/><stop offset=".5" stop-color="#216fc8"/><stop offset="1" stop-color="#373190"/>
+  </linearGradient>
+  <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="7" cy="9" r="1" fill="#c4f1ff" opacity=".32"/></pattern>
+  <g stroke="#59bfff" stroke-opacity=".2">
+    <path d="M-2 64 C70 64 94 -30 166 37 S275 103 344 -9"/>
+    <path d="M-2 68 C70 68 94 -21 166 45 S275 108 344 4"/>
+    <path d="M-2 72 C70 72 94 -12 166 53 S275 113 344 17"/>
+    <path d="M-2 76 C70 76 94 -3 166 61 S275 118 344 30"/>
+    <path d="M-2 80 C70 80 94 6 166 69 S275 123 344 43"/>
+    <path d="M-2 84 C70 84 94 15 166 77 S275 128 344 56"/>
+    <path d="M-2 88 C70 88 94 24 166 85 S275 133 344 69"/>
+    <path d="M-2 92 C70 92 94 33 166 93 S275 138 344 82"/>
+    <path d="M-2 96 C70 96 94 42 166 101 S275 143 344 95"/>
+    <path d="M-2 100 C70 100 94 51 166 109 S275 148 344 108"/>
+    <path d="M-2 104 C70 104 94 60 166 117 S275 153 344 121"/>
+    <path d="M-2 108 C70 108 94 69 166 125 S275 158 344 134"/>
+    <path d="M-2 112 C70 112 94 78 166 133 S275 163 344 147"/>
+  </g>
+  <path stroke="#978bfd" opacity=".6" d="M-2 60C78 60 102 21 164 72S270 152 344 109"/>
+  <path stroke="#49dcff" opacity=".6" d="M-2 84C73 84 106 86 166 81S270 41 344 75"/>
+  <circle cx="71" cy="52" r="2.7" fill="#bdacff" stroke="#7ccfff" stroke-opacity=".16" stroke-width="6" paint-order="stroke"/>
+  <circle cx="110" cy="88" r="2.7" fill="#64daff" stroke="#7ccfff" stroke-opacity=".16" stroke-width="6" paint-order="stroke"/>
+  <circle cx="272" cy="50" r="2.7" fill="#64daff" stroke="#7ccfff" stroke-opacity=".16" stroke-width="6" paint-order="stroke"/>
+  <circle cx="307" cy="126" r="2.7" fill="#bdacff" stroke="#7ccfff" stroke-opacity=".16" stroke-width="6" paint-order="stroke"/>
+  <circle cx="286" cy="62" r="2.7" fill="#64daff" stroke="#7ccfff" stroke-opacity=".16" stroke-width="6" paint-order="stroke"/>
+  <path id="layer" d="M174 18L232 39V80Q232 124 174 154Q116 124 116 80V39Z" fill="#164881" stroke="#5c9cd4" opacity=".6"/>
+  <use href="#layer" x="9"/>
+  <g transform="translate(18)" stroke-width="1.2">
+    <path d="M174 18L232 39V80Q232 124 174 154Q116 124 116 80V39Z" fill="url(#shield)" stroke="#a8eaff"/>
+    <path d="M174 27L224 45V80Q224 119 174 145Q124 119 124 80V45Z" fill="#0a2041" fill-opacity=".41" stroke="#8ed4ff"/>
+    <path fill="url(#dots)" d="M135 44H215V98L190 126H158L135 98Z"/>
+    <path d="M150 80L167 97L200 62" stroke="#cff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  </g>
+</svg>

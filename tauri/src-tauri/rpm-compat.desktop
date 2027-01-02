@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+NoDisplay=true
+Name={{name}}
+Exec={{exec}}{{exec_arg}}
+Icon={{icon}}
